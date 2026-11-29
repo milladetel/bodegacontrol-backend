@@ -63,4 +63,9 @@ public class Producto {
     public boolean venceEn(int dias) {
         return fechaVencimiento != null && !fechaVencimiento.isAfter(LocalDate.now().plusDays(dias));
     }
+
+    /** La fecha de vencimiento ya pasó. */
+    public boolean estaVencido() {
+        return fechaVencimiento != null && fechaVencimiento.isBefore(LocalDate.now());
+    }
 }

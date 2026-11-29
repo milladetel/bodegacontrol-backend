@@ -17,11 +17,13 @@ public record ProductoResponse(
         Integer stockMinimo,
         LocalDate fechaVencimiento,
         String estado,
-        boolean porVencer) {
+        boolean porVencer,
+        boolean vencido) {
 
     public static ProductoResponse de(Producto p) {
         return new ProductoResponse(p.getId(), p.getCodigo(), p.getNombre(), p.getCategoria().name(),
                 p.getCategoria().getEtiqueta(), p.getPrecioCompra(), p.getPrecioVenta(), p.getStock(),
-                p.getStockMinimo(), p.getFechaVencimiento(), p.getEstado().name(), p.venceEn(30));
+                p.getStockMinimo(), p.getFechaVencimiento(), p.getEstado().name(), p.venceEn(30),
+                p.estaVencido());
     }
 }
